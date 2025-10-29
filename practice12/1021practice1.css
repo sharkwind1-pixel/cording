@@ -1,0 +1,206 @@
+/* 기본 설정 및 리셋 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans KR", sans-serif;
+    background-color: #fdf5e6; /* 더 밝고 부드러운 크림색 */
+    color: #5d4037;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    color: #5d4037;
+    font-weight: 700;
+    margin: 20px 0 10px;
+}
+
+.story-intro,
+.tribute-message p {
+    font-family: "Nanum Pen Script", cursive; /* 감성적인 폰트 적용 */
+    font-size: 1.3rem;
+}
+
+/* 무지개 그라데이션 헤더 (천국/무지개다리 모티브) */
+.rainbow-gradient {
+    background: linear-gradient(90deg, #ffcdd2, #f8bbd0, #b3e5fc, #c8e6c9);
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* 전체 컨테이너 설정 */
+.memorial-container {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 20px; /* 더 둥근 모서리 */
+    /* 파스텔 핑크 계열의 은은한 그림자 (천국 모티브) */
+    box-shadow: 0 10px 30px rgba(255, 205, 210, 0.7);
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0),
+        #b3e5fc,
+        rgba(0, 0, 0, 0)
+    );
+    margin: 40px 0;
+}
+
+/* 프로필 섹션 스타일 - 기본은 세로 배치 (모바일) */
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* PC 환경 (768px 이상)에서 좌우 분할 배치 */
+@media (min-width: 768px) {
+    .profile-section {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+        gap: 40px;
+    }
+    .pet-photo-frame {
+        flex-shrink: 0;
+        margin: 0;
+    }
+    .story-intro-content {
+        flex-grow: 1;
+    }
+}
+
+/* 펫 사진 프레임 및 빛나는 애니메이션 */
+.pet-photo-frame {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border: 8px solid #ffcdd2;
+    border-radius: 50%;
+    overflow: hidden;
+    /* 빛나는 애니메이션 적용 */
+    animation: pulseGlow 3s infinite alternate;
+}
+
+/* 빛나는 애니메이션 키프레임 정의 */
+@keyframes pulseGlow {
+    from {
+        box-shadow: 0 0 15px rgba(255, 205, 210, 0.8);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 100, 150, 1),
+            0 0 10px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.pet-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: #b3e5fc;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.dates span {
+    display: inline-block;
+    background-color: #e8f5e9;
+    color: #5d4037;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 추모 액션 버튼 및 Glow Effect */
+.tribute-actions {
+    margin: 20px 0;
+}
+
+.tribute-btn {
+    background-color: #ffcdd2;
+    color: #5d4037;
+    border: none;
+    padding: 12px 25px;
+    margin: 8px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 0 5px rgba(255, 205, 210, 0.5);
+}
+
+.tribute-btn:hover {
+    background-color: #f8bbd0;
+    transform: translateY(-2px);
+    /* 호버 시 버튼 발광 */
+    box-shadow: 0 0 15px rgba(255, 100, 150, 0.8),
+        0 0 5px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* 갤러리 - 반응형 그리드 */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+.photo-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* 메시지 보드 */
+#messageBoard {
+    text-align: center;
+}
+.tribute-message {
+    background-color: #e3f2fd;
+    border-left: 5px solid #4fc3f7;
+    padding: 15px;
+    margin: 10px auto;
+    max-width: 90%;
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+footer {
+    padding: 20px;
+    color: #a9a9a9;
+    font-size: 14px;
+    margin-top: 50px;
+}

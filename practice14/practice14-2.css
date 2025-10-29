@@ -1,0 +1,942 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Sans KR", sans-serif;
+    background: linear-gradient(180deg, #f5f5f0 0%, #faf9f5 100%);
+    min-height: 100vh;
+    color: #5d4037;
+}
+
+/* 사이드바 */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(250, 249, 245, 0.95) 100%
+    );
+    backdrop-filter: blur(10px);
+    box-shadow: 2px 0 15px rgba(93, 64, 55, 0.05);
+    padding: 40px 0 30px 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-item {
+    padding: 18px 25px;
+    color: #8d6e63;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    display: block;
+}
+
+.menu-item:hover {
+    background: rgba(215, 204, 200, 0.2);
+    border-left-color: #bcaaa4;
+    color: #5d4037;
+}
+
+.menu-item.active {
+    background: rgba(215, 204, 200, 0.3);
+    border-left-color: #8d6e63;
+    color: #5d4037;
+    font-weight: 500;
+}
+
+/* 우측 상단 사용자 정보 */
+.user-info {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: 0 2px 10px rgba(93, 64, 55, 0.1);
+}
+
+.username {
+    color: #8d6e63;
+    font-weight: 400;
+    font-size: 0.95rem;
+}
+
+.logout-btn {
+    color: #a1887f;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.logout-btn:hover {
+    color: #5d4037;
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    margin-left: 220px;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* 빈 상태 */
+.empty-memorial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+.empty-content {
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 5rem;
+    margin-bottom: 30px;
+}
+
+.empty-content h2 {
+    font-size: 2rem;
+    color: #5d4037;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.empty-content p {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 1.5rem;
+    color: #8d6e63;
+    margin-bottom: 40px;
+}
+
+.create-first-btn {
+    padding: 15px 40px;
+    background: #bcaaa4;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(188, 170, 164, 0.3);
+}
+
+.create-first-btn:hover {
+    background: #a1887f;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(188, 170, 164, 0.4);
+}
+
+/* 반려동물 전환 탭 */
+.pet-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px 80px 20px;
+    flex-wrap: wrap;
+}
+
+.pet-switch-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    color: #8d6e63;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.pet-switch-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.pet-switch-btn.active {
+    background: white;
+    border-color: #bcaaa4;
+    color: #5d4037;
+    font-weight: 500;
+}
+
+/* 추모 공간 메인 영역 */
+.memorial-space {
+    position: relative;
+    padding: 20px 80px 60px;
+    text-align: center;
+}
+
+.memorial-background {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* 정사각형을 위해 너비 조정 */
+    aspect-ratio: 1 / 1; /* 정사각형 비율 */
+    margin: 0 auto 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(93, 64, 55, 0.15);
+}
+
+.memorial-main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(93, 64, 55, 0.3), transparent);
+}
+
+/* 추모 정보 */
+.memorial-info-section {
+    margin-bottom: 40px;
+}
+
+.memorial-info-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.pet-name {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 3.5rem;
+    color: #5d4037;
+    margin-bottom: 0;
+    font-weight: 400;
+}
+
+.edit-pet-btn,
+.delete-pet-btn {
+    background: transparent;
+    border: 1px solid #d7ccc8;
+    color: #a1887f;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-pet-btn:hover,
+.delete-pet-btn:hover {
+    background: white;
+    border-color: #bcaaa4;
+    color: #8d6e63;
+}
+
+.delete-pet-btn:hover {
+    border-color: #ef9a9a;
+    color: #c62828;
+}
+
+.pet-dates {
+    font-size: 1.3rem;
+    color: #8d6e63;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.pet-breed {
+    font-size: 1.1rem;
+    color: #a1887f;
+}
+
+/* 최근 편지 미리보기 */
+.recent-letter-preview {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    border-left: 4px solid #bcaaa4;
+}
+
+.letter-date {
+    font-size: 0.9rem;
+    color: #a1887f;
+    margin-bottom: 15px;
+    min-height: 1.2em;
+}
+
+.letter-excerpt {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    color: #5d4037;
+}
+
+/* 탭 메뉴 */
+.memorial-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 40px 0;
+    padding: 0 80px;
+}
+
+.tab-btn {
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    color: #8d6e63;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: "Noto Sans KR", sans-serif;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #5d4037;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #5d4037;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.1);
+}
+
+/* 탭 컨텐츠 */
+.tab-content-container {
+    padding: 0 80px 80px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 사진 앨범 */
+.photo-album {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.add-photo-btn {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px dashed #d7ccc8;
+    border-radius: 10px;
+    color: #8d6e63;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.add-photo-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #bcaaa4;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.album-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #ede7f6;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.1);
+    transition: all 0.3s ease;
+}
+
+.album-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(93, 64, 55, 0.15);
+}
+
+.album-item img,
+.album-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-item[data-type="video"]::after {
+    content: "▶";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+}
+
+.album-item-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.album-item:hover .album-item-delete {
+    opacity: 1;
+}
+
+/* 편지함 */
+.letter-section {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.write-letter-btn {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px solid #d7ccc8;
+    border-radius: 10px;
+    color: #8d6e63;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.write-letter-btn:hover {
+    background: white;
+    border-color: #bcaaa4;
+}
+
+.letter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.letter-item {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 4px solid #d7ccc8;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.08);
+}
+
+.letter-header {
+    margin-bottom: 15px;
+}
+
+.letter-content {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 1.4rem;
+    line-height: 1.9;
+    color: #5d4037;
+}
+
+/* 헌화 */
+.flower-section {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.flower-guide {
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 1.5rem;
+    color: #8d6e63;
+    margin-bottom: 30px;
+}
+
+.flower-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.flower-btn {
+    padding: 15px 25px;
+    background: white;
+    border: 2px solid #d7ccc8;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.flower-btn:hover {
+    transform: scale(1.1);
+    border-color: #bcaaa4;
+    box-shadow: 0 4px 15px rgba(93, 64, 55, 0.15);
+}
+
+.flower-display {
+    min-height: 300px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 15px;
+}
+
+.flower-item {
+    font-size: 2.5rem;
+    animation: flowerAppear 0.5s ease-out;
+}
+
+@keyframes flowerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 다른 친구 기억하기 */
+.add-another-section {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.add-another-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid #d7ccc8;
+    border-radius: 25px;
+    color: #a1887f;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-another-btn:hover {
+    background: white;
+    border-color: #bcaaa4;
+    color: #8d6e63;
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    padding: 25px 30px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    color: #5d4037;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #a1887f;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #5d4037;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+/* 폼 스타일 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5d4037;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #bcaaa4;
+}
+
+/* 사진 업로드 영역 */
+.photo-upload-area {
+    position: relative;
+    border: 3px dashed #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.photo-upload-area:hover {
+    border-color: #bcaaa4;
+    background: rgba(188, 170, 164, 0.05);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.upload-placeholder p {
+    color: #8d6e63;
+    font-size: 1.1rem;
+}
+
+.photo-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.delete-photo-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    background: #fbe9e7;
+    border: 1px solid #ffccbc;
+    color: #d84315;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.delete-photo-btn:hover {
+    background: #ffccbc;
+    color: #bf360c;
+}
+
+.letter-textarea {
+    width: 100%;
+    min-height: 300px;
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: "Nanum Pen Script", cursive;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    resize: vertical;
+    color: #5d4037;
+}
+
+.letter-textarea:focus {
+    outline: none;
+    border-color: #bcaaa4;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.cancel-btn,
+.submit-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    color: #8d6e63;
+}
+
+.cancel-btn:hover {
+    background: #e0e0e0;
+}
+
+.submit-btn {
+    background: #bcaaa4;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #a1887f;
+}
+
+/* 라이트박스 스타일 */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    position: relative;
+    width: 90%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content img,
+.lightbox-content video {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 5px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: white;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.lightbox-nav:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-nav.prev {
+    left: 20px;
+}
+
+.lightbox-nav.next {
+    right: 20px;
+}
+
+/* 사진 위치 조정 모달 스타일 */
+.crop-guide {
+    text-align: center;
+    color: #8d6e63;
+    margin-bottom: 20px;
+}
+
+.crop-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 정사각형 비율 */
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px dashed #bcaaa4;
+    background-color: #f5f5f5;
+}
+
+#cropImage {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 떨어지는 꽃잎 */
+.falling-petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.petal {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .menu-item {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .user-info {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin: 20px auto;
+        width: fit-content;
+    }
+
+    .memorial-space {
+        padding: 40px 20px;
+    }
+
+    .memorial-tabs,
+    .tab-content-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .pet-name {
+        font-size: 2.5rem;
+    }
+
+    .memorial-tabs {
+        flex-direction: column;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-switcher {
+        padding: 20px;
+    }
+}

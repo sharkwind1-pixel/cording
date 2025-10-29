@@ -1,0 +1,62 @@
+body {
+    background-color: rgb(197, 234, 248);
+    text-align: center;
+}
+
+li {
+    font-size: 50px;
+}
+p {
+    color: black;
+}
+legend {
+    font-size: 35px;
+    color: red;
+}
+label {
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    text-align: center;
+}
+ol,
+li {
+    margin: 0;
+    padding: 0;
+}
+p {
+    font-size: 25px;
+}
+optgroup {
+    font-size: 25px;
+}
+option {
+    font-size: 25px;
+}
+button {
+    font-size: 25px;
+}
+.login-container {
+    position: sticky;
+    top: 0;
+    background-color: rgb(180, 234, 255);
+    padding: 10px;
+    border-bottom: 2px solid;
+    z-index: 10;
+}
+.banner {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    padding: 20px;
+    background-color: rgb(181, 234, 255);
+    border-radius: 0 10px 10px 0;
+    z-index: 20;
+    text-shadow: 20px;
+}

@@ -1,0 +1,16 @@
+.flex-container {
+    width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+
+    width: 100px;
+    height: 100px;
+    gap: 10px;
+
+    background-color: red;
+    color: white;
+}
+.flex-item {
+    background-color: red;
+    color: white;
+}

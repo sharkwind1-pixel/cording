@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Sans KR", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+.page {
+    width: 100vw;
+    height: 100vh;
+    background-color: black;
+}
+#header {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    /* background-color: blue; */
+    justify-content: center;
+}
+.header__content {
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    /* background-color: orange; */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header__content__btn {
+    background-color: #ff6f0f;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.header__content__logo {
+    height: 36px;
+}
+.main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.main__content {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* background-color: orange; */
+
+    .main__content__banner {
+        display: flex;
+        align-items: center;
+    }
+    .main__content__banner > .text {
+        font-size: 36px;
+        font-weight: 500;
+        color: white;
+    }
+    .main__content__banner > .icon {
+        width: 58px;
+        margin: 4px;
+    }
+
+    .main__content__search {
+        display: flex;
+        align-items: start;
+    }
+
+    .main__content__search > .dialog-btn {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        background-color: white;
+        border: none;
+        border: 24px;
+        font-size: 24px;
+        border-radius: 30px;
+    }
+    .main__content__search > .search-box {
+        width: 300px;
+        height: 59px;
+        background-color: white;
+        /* align-items: start; */
+        border-radius: 30px;
+    }
+}
+.footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.footer_content {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+}
+.search-box__search-bar {
+    width: 500;
+    height: 100;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+.main-button {
+    font-weight: 700;
+    font-size: 10px;
+}
+.select-button {
+    font-weight: 500;
+    font-size: 10px;
+    /* /display: flex;
+    align-items: start; */
+    justify-content: space-around;
+}

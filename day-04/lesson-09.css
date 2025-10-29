@@ -1,0 +1,13 @@
+div {
+    width: 300px;
+    height: 300px;
+    padding: 12px;
+    margin: 12px;
+    border: 1px dotted black;
+}
+section {
+    text-align: center;
+}
+article {
+    text-align: center;
+}

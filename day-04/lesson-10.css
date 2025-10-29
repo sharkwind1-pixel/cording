@@ -1,0 +1,30 @@
+body {
+    /* position: static;
+    position: relative;
+    position: absolute;
+    position: fixed;
+    position: sticky; */
+}
+.static {
+    background-color: black;
+    color: white;
+}
+.relative {
+    position: relative;
+    /* 
+    top: 100px;
+    right: 100px; */
+
+    width: 100px;
+    height: 100px;
+
+    background-color: red;
+}
+.absolute {
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+    left: 130px;
+    background-color: skyblue;
+}

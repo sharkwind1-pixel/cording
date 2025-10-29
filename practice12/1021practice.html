@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TO DO LIST</title>
+        <link rel="stylesheet" href="./1021practice.css" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Chewy&family=Noto+Sans+KR:wght@100..900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1 class="head chewy-regular"><b>Your To Do</b></h1>
+            </header>
+            <main>
+                <div class="input_box">
+                    <input
+                        type="text"
+                        class="search-box"
+                        placeholder="Add new task"
+                    />
+                    <button>+</button>
+                </div>
+
+                <ul class="todo-list"></ul>
+            </main>
+            <footer>
+                <p class="remaining-todos-message">
+                    Your remaining todos :
+                    <span class="remaining-count">0</span>
+                </p>
+                <p>
+                    "Doing what you love is the cornerstone of having <br />
+                    abundance in your life." - Wayne Dyer
+                </p>
+            </footer>
+        </div>
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <script src="./1021practice.js"></script>
+    </body>
+</html>

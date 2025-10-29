@@ -1,0 +1,9 @@
+body {
+    text-align: center;
+    gap: 5px;
+}
+.flex-container {
+    display: flex;
+    gap: 5px;
+    margin-left: 800px;
+}

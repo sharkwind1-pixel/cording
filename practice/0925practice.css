@@ -1,0 +1,46 @@
+body {
+    background-color: rgb(197, 234, 248);
+}
+
+.label {
+    position: fixed;
+}
+
+.input {
+    position: fixed;
+}
+
+li {
+    font-size: 50px;
+}
+p {
+    color: black;
+}
+legend {
+    font-size: 35px;
+    color: red;
+}
+label {
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    text-align: center;
+}
+ol,
+li {
+    margin: 0;
+    padding: 0;
+}
+p {
+    font-size: 25px;
+}
+optgroup {
+    font-size: 25px;
+}
+option {
+    font-size: 25px;
+}
+button {
+    font-size: 25px;
+}

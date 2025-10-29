@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>우리를 기억하며 - 기억 속에서 다시 만나는 집</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./practice14-2.css" />
+    </head>
+    <body>
+        <!-- 좌측 사이드바 -->
+        <nav class="sidebar">
+            <a href="index.html" class="menu-item">🏡 메인으로</a>
+            <a href="memorial.html" class="menu-item active"
+                >🕊️ 우리를 기억하며</a
+            >
+            <a href="free-board.html" class="menu-item">💬 자유 게시판</a>
+            <a href="category-board.html" class="menu-item"
+                >📋 카테고리별 게시판</a
+            >
+            <a href="lost-pet.html" class="menu-item">🔍 분실 반려동물 찾기</a>
+            <a href="inquiry.html" class="menu-item">📮 문의 게시판</a>
+        </nav>
+
+        <!-- 우측 상단 사용자 정보 -->
+        <div class="user-info">
+            <span class="username" id="currentUsername">홍길동님</span>
+            <a href="#" class="logout-btn">로그아웃</a>
+        </div>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content" id="mainContent">
+            <!-- 반려동물이 없을 때 -->
+            <div class="empty-memorial" id="emptyMemorial">
+                <div class="empty-content">
+                    <div class="empty-icon">🌸</div>
+                    <h2>아직 추모 공간이 없습니다</h2>
+                    <p>사랑하는 친구를 기억할 공간을 만들어주세요</p>
+                    <button class="create-first-btn" id="createFirstBtn">
+                        첫 추모 공간 만들기
+                    </button>
+                </div>
+            </div>
+
+            <!-- 추모 공간 메인 영역 -->
+            <div
+                class="memorial-space"
+                id="memorialSpace"
+                style="display: none"
+            >
+                <div class="pet-switcher" id="petSwitcher"></div>
+                <div class="memorial-background">
+                    <img
+                        id="mainPhoto"
+                        src=""
+                        alt="반려동물 사진"
+                        class="memorial-main-photo"
+                    />
+                    <div class="photo-overlay"></div>
+                </div>
+                <div class="memorial-info-section">
+                    <div class="memorial-info-header">
+                        <h1 class="pet-name" id="petName">이름</h1>
+                        <button class="edit-pet-btn" id="editPetBtn">
+                            ✏️ 수정
+                        </button>
+                        <button class="delete-pet-btn" id="deletePetBtn">
+                            🗑️ 삭제
+                        </button>
+                    </div>
+                    <p class="pet-dates" id="petDates">날짜</p>
+                    <p class="pet-breed" id="petBreed">품종 정보</p>
+                </div>
+                <div class="recent-letter-preview" id="recentLetterPreview">
+                    <p class="letter-date" id="recentLetterDate"></p>
+                    <p class="letter-excerpt" id="recentLetterContent"></p>
+                </div>
+            </div>
+
+            <!-- 탭 메뉴 -->
+            <div class="memorial-tabs" id="memorialTabs" style="display: none">
+                <button class="tab-btn active" data-tab="photos">
+                    📷 사진 앨범
+                </button>
+                <button class="tab-btn" data-tab="letters">💌 편지함</button>
+                <button class="tab-btn" data-tab="flowers">🌸 헌화</button>
+            </div>
+
+            <!-- 탭 컨텐츠 -->
+            <div
+                class="tab-content-container"
+                id="tabContentContainer"
+                style="display: none"
+            >
+                <div class="tab-content active" id="photos-tab">
+                    <div class="photo-album">
+                        <button class="add-photo-btn" id="addPhotoBtn">
+                            + 사진/영상 추가하기
+                        </button>
+                        <input
+                            type="file"
+                            id="albumFileInput"
+                            accept="image/*,video/*"
+                            multiple
+                            hidden
+                        />
+                        <div class="photo-grid" id="photoGrid"></div>
+                    </div>
+                </div>
+                <div class="tab-content" id="letters-tab">
+                    <div class="letter-section">
+                        <button class="write-letter-btn" id="writeLetterBtn">
+                            ✍️ 편지 쓰기
+                        </button>
+                        <div class="letter-list" id="letterList"></div>
+                    </div>
+                </div>
+                <div class="tab-content" id="flowers-tab">
+                    <div class="flower-section">
+                        <p class="flower-guide" id="flowerGuide">
+                            꽃을 올려주세요
+                        </p>
+                        <div class="flower-options">
+                            <button class="flower-btn" data-flower="🌹">
+                                🌹 장미
+                            </button>
+                            <button class="flower-btn" data-flower="🌸">
+                                🌸 벚꽃
+                            </button>
+                            <button class="flower-btn" data-flower="🌺">
+                                🌺 히비스커스
+                            </button>
+                            <button class="flower-btn" data-flower="🌻">
+                                🌻 해바라기
+                            </button>
+                            <button class="flower-btn" data-flower="🌷">
+                                🌷 튤립
+                            </button>
+                            <button class="flower-btn" data-flower="💐">
+                                💐 꽃다발
+                            </button>
+                        </div>
+                        <div class="flower-display" id="flowerDisplay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 다른 친구 기억하기 -->
+            <div
+                class="add-another-section"
+                id="addAnotherSection"
+                style="display: none"
+            >
+                <button class="add-another-btn" id="addAnotherBtn">
+                    + 다른 친구도 기억하기
+                </button>
+            </div>
+
+            <!-- 새 추모 공간 만들기 / 수정 모달 -->
+            <div class="modal" id="createPetModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">추모 공간 만들기</h2>
+                        <button class="close-btn" id="closeCreateModal">
+                            &times;
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="createPetForm">
+                            <div class="form-group">
+                                <label>대표 사진</label>
+                                <div
+                                    class="photo-upload-area"
+                                    id="photoUploadArea"
+                                >
+                                    <div class="upload-placeholder">
+                                        <span class="upload-icon">📷</span>
+                                        <p>클릭하여 사진 업로드</p>
+                                    </div>
+                                    <img
+                                        src=""
+                                        alt="Photo preview"
+                                        class="photo-preview"
+                                        style="display: none"
+                                    />
+                                </div>
+                                <input
+                                    type="file"
+                                    id="petPhotoInput"
+                                    accept="image/*"
+                                    hidden
+                                />
+                                <button
+                                    type="button"
+                                    class="delete-photo-btn"
+                                    id="deletePhotoBtn"
+                                    style="display: none"
+                                >
+                                    사진 지우기
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <label for="petNameInput">이름 *</label>
+                                <input
+                                    type="text"
+                                    id="petNameInput"
+                                    placeholder="예: 복실이"
+                                    required
+                                />
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="petTypeInput">종류 *</label>
+                                    <select id="petTypeInput" required>
+                                        <option value="">선택하세요</option>
+                                        <option value="강아지">강아지</option>
+                                        <option value="고양이">고양이</option>
+                                        <option value="토끼">토끼</option>
+                                        <option value="햄스터">햄스터</option>
+                                        <option value="새">새</option>
+                                        <option value="기타">기타</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="petBreedInput">품종</label>
+                                    <input
+                                        type="text"
+                                        id="petBreedInput"
+                                        placeholder="예: 말티즈"
+                                    />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="birthDateInput"
+                                        >태어난 날</label
+                                    >
+                                    <input type="date" id="birthDateInput" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="passDateInput"
+                                        >하늘로 간 날</label
+                                    >
+                                    <input type="date" id="passDateInput" />
+                                </div>
+                            </div>
+                            <div class="modal-actions">
+                                <button
+                                    type="button"
+                                    class="cancel-btn"
+                                    id="cancelCreateBtn"
+                                >
+                                    취소
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="submit-btn"
+                                    id="modalSubmitBtn"
+                                >
+                                    만들기
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 편지 쓰기 모달 -->
+            <div class="modal" id="letterModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="letterModalTitle">편지 쓰기</h2>
+                        <button class="close-btn" id="closeLetterModal">
+                            &times;
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <textarea
+                            class="letter-textarea"
+                            id="letterTextarea"
+                            placeholder="하고 싶은 말을 적어주세요..."
+                        ></textarea>
+                        <div class="modal-actions">
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelLetterBtn"
+                            >
+                                취소
+                            </button>
+                            <button
+                                type="button"
+                                class="submit-btn"
+                                id="submitLetterBtn"
+                            >
+                                보내기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 앨범 상세보기를 위한 라이트박스 UI -->
+        <div class="lightbox" id="lightbox" style="display: none">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <button class="lightbox-nav prev" id="lightboxPrev">＜</button>
+            <div class="lightbox-content">
+                <img src="" alt="상세보기 이미지" id="lightboxImage" />
+                <video src="" controls id="lightboxVideo"></video>
+            </div>
+            <button class="lightbox-nav next" id="lightboxNext">＞</button>
+        </div>
+
+        <!-- 사진 위치 조정을 위한 모달 -->
+        <div class="modal" id="cropModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>사진 위치 조정</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="crop-guide">
+                        사진을 드래그하여 위치를 조정하세요.
+                    </p>
+                    <div class="crop-container" id="cropContainer">
+                        <img src="" id="cropImage" alt="위치 조정할 사진" />
+                    </div>
+                    <div class="modal-actions">
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            id="cancelCropBtn"
+                        >
+                            취소
+                        </button>
+                        <button
+                            type="button"
+                            class="submit-btn"
+                            id="applyCropBtn"
+                        >
+                            적용하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="falling-petals" id="fallingPetals"></div>
+        <script src="./practice14-2.js"></script>
+    </body>
+</html>

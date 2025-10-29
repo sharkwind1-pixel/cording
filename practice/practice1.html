@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>블루이 가족 소개</title>
+        <style>
+            body {
+                font-family: "Arial", sans-serif;
+                background: linear-gradient(135deg, #87ceeb 0%, #98d8e8 100%);
+                margin: 0;
+                padding: 20px;
+                min-height: 100vh;
+                color: #333;
+            }
+
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+                background: rgba(255, 255, 255, 0.95);
+                border-radius: 20px;
+                padding: 30px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .hero-image {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .hero-image img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            h1 {
+                text-align: center;
+                color: #2c3e50;
+                font-size: 2.2em;
+                margin-bottom: 30px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .family-list {
+                list-style: none;
+                padding: 0;
+                counter-reset: family-counter;
+            }
+
+            .character {
+                counter-increment: family-counter;
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                margin: 20px 0;
+                padding: 25px;
+                border-radius: 15px;
+                border-left: 5px solid #3498db;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+                position: relative;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .character:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .character::before {
+                content: counter(family-counter);
+                position: absolute;
+                left: -15px;
+                top: 15px;
+                background: #3498db;
+                color: white;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 0.9em;
+            }
+
+            .character-name {
+                font-size: 1.4em;
+                font-weight: bold;
+                margin-bottom: 15px;
+                color: #2c3e50;
+            }
+
+            .character-description {
+                line-height: 1.6;
+                font-size: 1.1em;
+                color: #555;
+            }
+
+            .name-bandit {
+                color: navy;
+            }
+            .name-chilli {
+                color: #ff7f00;
+            }
+            .name-bluey {
+                color: #1e90ff;
+            }
+            .name-bingo {
+                color: #ff7f00;
+            }
+            .name-muffin {
+                color: #666;
+            }
+            .name-socks {
+                color: #87ceeb;
+            }
+            .name-others {
+                color: #800080;
+            }
+
+            .highlight {
+                background: linear-gradient(120deg, #ffd700 0%, #ffed4e 100%);
+                padding: 2px 6px;
+                border-radius: 4px;
+                font-weight: bold;
+            }
+
+            .quote {
+                font-style: italic;
+                color: #7f8c8d;
+            }
+
+            .strikethrough {
+                text-decoration: line-through;
+                opacity: 0.7;
+            }
+
+            @media (max-width: 600px) {
+                .container {
+                    padding: 20px;
+                    margin: 10px;
+                }
+
+                h1 {
+                    font-size: 1.8em;
+                }
+
+                .character {
+                    padding: 20px;
+                    margin: 15px 0;
+                }
+
+                .character-name {
+                    font-size: 1.2em;
+                }
+
+                .character-description {
+                    font-size: 1em;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="hero-image">
+                <img
+                    src="./FjPPnScnVBRwIJ9fHipxFrF9mDPZhyXHRCQjlx_Pby2yf1gOSO7MgOz2Z9p1LS-nR31J1OZfok0zb9bJDP8rXw.webp"
+                    alt="블루이 가족"
+                    onerror="this.style.display='none'"
+                />
+            </div>
+
+            <h1>🐕 귀여운 블루이 가족을 소개합니다 🐕</h1>
+
+            <ol class="family-list">
+                <li class="character">
+                    <div class="character-name">
+                        아빠 <span class="name-bandit">밴디트</span>
+                    </div>
+                    <div class="character-description">
+                        블루이 아빠 벤디트는 아이들의 눈높이에서 친구처럼
+                        어울려주는
+                        <span class="highlight">가장 인기 있는 캐릭터</span
+                        >입니다. 언제나 아이들과 함께 신나게 놀아주는 최고의
+                        아빠예요!
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        엄마 <span class="name-chilli">칠리</span>
+                    </div>
+                    <div class="character-description">
+                        엄마 칠리는 집안에서 균형을 잡고 훈육을 하는 담당입니다.
+                        그러나 엄마도 아이들과 친구처럼 지내며,
+                        <span class="highlight">따뜻하고 지혜로운</span> 가족의
+                        중심축이에요.
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        첫째딸 <span class="name-bluey">블루이</span>
+                    </div>
+                    <div class="character-description">
+                        이 이야기의
+                        <span class="highlight">주인공 블루이</span>입니다!
+                        정신없고 개구쟁이 블루이는 넘치는 에너지를 주체하지
+                        못합니다. 하지만 미워할 수 없는 우리의 사랑스러운
+                        주인공이에요!
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        막내 <span class="name-bingo">빙고</span>
+                    </div>
+                    <div class="character-description">
+                        블루이네 집 막내 빙고는 블루이의 동생이자
+                        <span class="quote">"블루이에 비하면 다소"</span>
+                        조용조용한 성격입니다. 하지만
+                        <span class="quote">"블루이에 비해 다소"</span>인 거지,
+                        빙고도
+                        <span class="highlight" style="color: red"
+                            >장난꾸러기</span
+                        >예요!
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        사촌1 <span class="name-muffin">머핀</span>
+                    </div>
+                    <div class="character-description">
+                        언제나 화가 나 있는 사촌 머핀입니다. 하지만 이
+                        <span class="highlight">특별한 역할</span>을 할 수 있는
+                        건 머핀밖에 없어요! 귀엽게 투정부리는 모습이
+                        매력적이랍니다.
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        사촌2 <span class="name-socks">삭스</span>
+                    </div>
+                    <div class="character-description">
+                        조용조용히 자기 할 일 하는
+                        <span class="highlight">애기 삭스</span>에요. 가장 어린
+                        막내로서 모든 가족들의 사랑을 독차지하고 있어요.
+                    </div>
+                </li>
+
+                <li class="character">
+                    <div class="character-name">
+                        <span class="name-others strikethrough"
+                            >그 외 기타등등</span
+                        >
+                    </div>
+                    <div class="character-description">
+                        친구들, 할머니, 삼촌, 옆집 이웃들 등등... 블루이 세상을
+                        더욱 풍성하게 만들어주는
+                        <span class="highlight">소중한 사람들</span>이 많이
+                        있어요!
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </body>
+</html>

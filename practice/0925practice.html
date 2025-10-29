@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            body {
+                background-color: white;
+                color: black;
+            }
+        </style>
+        <link rel="stylesheet" href="./0925practice.css" />
+    </head>
+    <body>
+        <label for="email">이메일</label>
+        <input type="email" id="email" />
+        <label for="password">비밀번호</label>
+        <input type="password" id="password" />
+
+        <div>
+            <img
+                src="./FjPPnScnVBRwIJ9fHipxFrF9mDPZhyXHRCQjlx_Pby2yf1gOSO7MgOz2Z9p1LS-nR31J1OZfok0zb9bJDP8rXw.webp"
+                alt="블루이 가족"
+            />
+        </div>
+        <hr />
+        <div>
+            <p>귀여운 블루이 가족을 소개합니다</p>
+            <ol>
+                <li>
+                    <strong
+                        >아빠 <span style="color: navy">밴디트</span></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>
+                        블루이 아빠 벤디트는 아이들의 눈높이에서<br />친구처럼
+                        어울려주는 가장 인기 있는 캐릭터입니다.
+                    </p>
+                </div>
+                <br />
+                <hr />
+                <li>
+                    <strong
+                        >엄마 <span style="color: orange">칠리</span></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>
+                        엄마 칠리는 집안에서 균형을 잡고 훈육을 하는 담당입니다.
+                        <br />
+                        그러나 엄마도 아이들과 친구처럼 지냅니다
+                    </p>
+                </div>
+                <br />
+                <hr />
+                <li>
+                    <strong
+                        >첫째딸 <span style="color: blue">블루이</span></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>
+                        이 이야기의 주인공 블루이입니다. 정신 없고 개구쟁이
+                        블루이는 넘치는 에너지를 주체하지 못합니다. <br />
+                        하지만 미워할 수 없는 우리 주인공 블루이!
+                    </p>
+                </div>
+                <br />
+                <hr />
+                <li>
+                    <strong
+                        >막내 <span style="color: orange">빙고</span></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>
+                        블루이네 집 막내 빙고는 블루이의 동생이자
+                        <q>블루이에 비하면 다소</q> 조용조용한 성격입니다.
+                        <br />
+                        하지만 <q>블루이에 비해 다소</q>인거지 빙고도
+                        <span style="color: red">장난꾸러기에요!</span>
+                    </p>
+                </div>
+                <br />
+                <hr />
+                <li>
+                    <strong>사촌1 <span style="color: gray">머핀</span></strong>
+                </li>
+                <br />
+                <div>
+                    <p>
+                        언제나 화가 나 있는 사촌 머핀입니다. <br />
+                        하지만 이 역할을 할 수 있는게 머핀밖에 없어요
+                    </p>
+                </div>
+                <br />
+                <hr />
+                <li>
+                    <strong
+                        >사촌2 <span style="color: skyblue">삭스</span></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>조용조용히 자기 할 일 하는 애기 삭스에요</p>
+                </div>
+                <hr />
+                <br />
+                <li>
+                    <strong
+                        ><span style="color: purple"
+                            ><del>그 외 기타등등</del></span
+                        ></strong
+                    >
+                </li>
+                <br />
+                <div>
+                    <p>친구들, 할머니, 삼촌, 옆집 등등 기타등등</p>
+                </div>
+            </ol>
+        </div>
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend><strong>누가 제일 좋으신가요?</strong></legend>
+                <p>
+                    <label for="favorite"
+                        ><strong>누가 제일 좋으신가요?</strong></label
+                    >
+                </p>
+                <p>
+                    <label for="description"
+                        >귀여운 우리 블루이와 가족, 친구들 누가 가장 마음에
+                        드시나요 <br />
+                        즐겁게 둘러보시고 좋아하는 캐릭터를 골라주세요!
+                    </label>
+                </p>
+                <select name="favorite" id="favorite">
+                    <optgroup label="인기투표">
+                        <option value="아빠">벤디트</option>
+                        <option value="엄마">칠리</option>
+                        <option value="첫째딸">블루이</option>
+                        <option value="막내">빙고</option>
+                        <option value="그외">그 외 주변인</option>
+                    </optgroup>
+                </select>
+                <button type="button">골라보세요</button>
+            </fieldset>
+        </form>
+    </body>
+</html>
